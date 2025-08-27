@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Made-by Hasan – Luxury Mehendi Artist</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff8f0;
+            color: #2c2c2c;
+            scroll-behavior: smooth;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #7a1b3a, #d4a373);
+            color: white;
+            text-align: center;
+            padding: 150px 20px;
+            background-attachment: fixed;
+        }
+
+        header h1 {
+            font-size: 4em;
+            margin-bottom: 15px;
+            font-family: 'Great Vibes', cursive;
+        }
+
+        header p {
+            font-size: 1.5em;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4a373, #b67a2a);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            margin: 8px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* NAV */
+        nav {
+            background: #2c2c2c;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #d4a373;
+        }
+
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 35px;
+            color: #7a1b3a;
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* GALLERY */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            transition: transform 0.5s, box-shadow 0.5s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        /* SERVICES */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .service-card h3 {
+            color: #d4a373;
+            margin-bottom: 15px;
+            font-size: 1.6em;
+        }
+
+        .service-card p {
+            font-size: 1.05em;
+        }
+
+        /* POPUP FORM */
+        #popupForm {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+
+        #popupForm iframe {
+            width: 90%;
+            max-width: 600px;
+            height: 824px;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+        }
+
+        #popupForm button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #d4a373;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        /* CONTACT */
+        .contact p {
+            text-align: center;
+            font-size: 1.2em;
+            margin: 12px 0;
+        }
+
+        footer {
+            background: #2c2c2c;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            font-size: 0.95em;
+        }
+
+        /* FLOATING WHATSAPP */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #25d366;
+            color: white;
+            font-size: 26px;
+            padding: 16px 20px;
+            border-radius: 50%;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+            z-index: 200;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.15);
+        }
+
+        /* POPUP FORM STYLES */
+        #popupForm {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            /* Dark transparent overlay */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            padding: 20px;
+        }
+
+        #popupForm iframe {
+            width: 100%;
+            max-width: 600px;
+            /* Responsive width */
+            height: 824px;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        #popupForm iframe:hover {
+            transform: scale(1.02);
+            /* Slight zoom effect on hover */
+        }
+
+        #popupForm button#closePopup {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #d4a373;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50%;
+            font-size: 1.2em;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        #popupForm button#closePopup:hover {
+            transform: scale(1.2);
+            background: #b67a2a;
+        }
+
+        /* Responsive for mobile */
+        @media (max-width: 768px) {
+            #popupForm iframe {
+                height: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>hennah.artistezx</h1>
+        <p>Luxury Mehendi / Mehendi Artist</p>
+        <a href="https://wa.me/918528160600" class="btn">📲 Book on WhatsApp</a>
+        <a href="https://instagram.com/hennah.artistezx" class="btn">📸 Follow on Instagram</a>
+    </header>
+
+    <nav>
+        <a href="#gallery">Gallery</a>
+        <a href="#services">Services</a>
+        <a href="#booking">Booking</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="gallery">
+        <h2>My Mehendi Work</h2>
+        <div class="gallery">
+            <img src="ipg2.jpg" alt="Design 1">
+            <img src="ipg3.jpg" alt="Design 2">
+            <img src="ipg4.jpg" alt="Design 3">
+            <img src="ipg5.jpg" alt="Design 4">
+            <img src="ipg6.jpg" alt="Design 5">
+            <img src="ipg1.jpg" alt="Design 6">
+        </div>
+    </section>
+
+    <section id="services">
+        <h2>Services & Packages</h2>
+        <div class="services">
+            <div class="service-card">
+                <h3>👰 Bridal Mehendi</h3>
+                <p>Full hands & feet with intricate luxury designs.</p>
+                <p><b>₹4,999</b></p>
+            </div>
+            <div class="service-card">
+                <h3>🎉 Party Mehendi</h3>
+                <p>Trendy & stylish designs for parties & events.</p>
+                <p><b>From ₹499</b></p>
+            </div>
+            <div class="service-card">
+                <h3>🌸 Festival Mehendi</h3>
+                <p>Special designs for Eid, Karva Chauth, Diwali & more.</p>
+                <p><b>From ₹299</b></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- POPUP BOOKING FORM -->
+    <div id="popupForm">
+        <button id="closePopup">✖</button>
+        <iframe id="formIframe"
+            src="https://docs.google.com/forms/d/e/1FAIpQLSetognivJjgHYveuQMe91vIcXI5MWK-cwqUnEqbIzqq7I5evw/viewform?embedded=true"></iframe>
+    </div>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <div class="contact">
+            <p>📲 WhatsApp: <a href="https://wa.me/918528160600">+91 85281 60600</a></p>
+            <p>📸 Instagram: <a href="https://instagram.com/hennah.artistezx">@hennah.artistezx</a></p>
+            <p>📍 Available for bookings across Lucknow</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Made-by Hasan – Luxury Mehendi Artist | All Rights Reserved</p>
+    </footer>
+
+    <a href="https://wa.me/918528160600" class="whatsapp-float">💬</a>
+
+    <script>
+        const popup = document.getElementById('popupForm');
+        const closeBtn = document.getElementById('closePopup');
+        const iframe = document.getElementById('formIframe');
+
+        closeBtn.addEventListener('click', () => {
+            popup.style.display = 'none';
+        });
+
+        // Auto-close popup after submit (workaround)
+        iframe.addEventListener('load', () => {
+            try {
+                const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                if (iframeDoc.querySelector('div.freebirdFormviewerViewResponseConfirmationMessage')) {
+                    popup.style.display = 'none';
+                }
+            } catch (e) { }
+        });
+    </script>
+
+</body>
+
+</html>
